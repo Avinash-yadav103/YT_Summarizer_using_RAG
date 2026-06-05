@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=420, initial-scale=1.0" />
+  <title>YT RAG Summarizer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">YT RAG</div>
+      <div class="badge" id="status-badge">ready</div>
+    </header>
+
+    <section class="video-info" id="video-info">
+      <div class="muted">Open a YouTube video to begin.</div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="summary">Summary</button>
+      <button class="tab" data-tab="ask">Ask</button>
+      <button class="tab" data-tab="pipeline">Pipeline</button>
+    </div>
+
+    <!-- SUMMARY TAB -->
+    <section class="tab-panel active" data-panel="summary">
+      <div class="actions">
+        <button id="btn-ingest" class="primary">Index this video</button>
+        <button id="btn-summarize" class="primary" disabled>Summarize</button>
+      </div>
+      <div id="summary-output" class="output empty">
+        Summary will appear here.
+      </div>
+      <div id="summary-metrics" class="metrics hidden"></div>
+    </section>
+
+    <!-- ASK TAB -->
+    <section class="tab-panel" data-panel="ask">
+      <textarea
+        id="question-input"
+        placeholder="Ask anything about this video..."
+        rows="3"
+      ></textarea>
+      <div class="actions">
+        <button id="btn-ask" class="primary" disabled>Ask</button>
+      </div>
+      <div id="ask-output" class="output empty">
+        Answer will appear here.
+      </div>
+      <div id="ask-metrics" class="metrics hidden"></div>
+      <div id="ask-sources" class="sources hidden"></div>
+    </section>
+
+    <!-- PIPELINE TAB -->
+    <section class="tab-panel" data-panel="pipeline">
+      <div class="settings">
+        <label>Backend URL
+          <input id="backend-url" type="text" value="http://127.0.0.1:8000" />
+        </label>
+        <label>Strategy
+          <select id="strategy">
+            <option value="map_reduce">map_reduce (long videos)</option>
+            <option value="stuff">stuff (short videos)</option>
+          </select>
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="evaluate" checked />
+          Run evaluation (faithfulness, etc.)
+        </label>
+      </div>
+      <button id="btn-check-backend" class="secondary">Check backend</button>
+      <pre id="pipeline-output" class="output empty">Pipeline step-by-step output will appear here.</pre>
+    </section>
+
+    <footer class="footer">
+      <span>v1.0.0</span>
+      <span>LangChain + Hugging Face + FAISS</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

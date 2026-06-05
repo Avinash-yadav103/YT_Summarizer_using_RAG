@@ -1,0 +1,19 @@
+/**
+ * Style for the in-page "YT RAG" button.
+ */
+#yt-rag-btn {
+  background: #ff0033;
+  color: #fff;
+  border: none;
+  border-radius: 18px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+#yt-rag-btn:hover {
+  background: #ff1a47;
+}

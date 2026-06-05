@@ -1,0 +1,10 @@
+INFO:     Started server process [106248]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+libifcoremd.dll    00007FFF1449DF54  Unknown               Unknown  Unknown
+KERNELBASE.dll     00007FFFF573348D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFFF7B7E957  Unknown               Unknown  Unknown
+ntdll.dll          00007FFFF810427C  Unknown               Unknown  Unknown
